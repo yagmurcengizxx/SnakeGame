@@ -23,5 +23,5 @@ As a computer engineering student, I had the opportunity to put theoretical conc
 While building the core structure of this game and grasping the concept of the game loop in Java, I greatly benefited from the following tutorial:
 - **Kenny Yip Coding:** [Code Snake Game in Java](https://www.youtube.com/watch?v=Y62MJny9LHg)
 
-<img width="500" height="550" alt="Ekran görüntüsü 2026-08-25 185404" src="https://github.com/user-attachments/assets/f31f6273-43ac-44a2-9f01-7792700f334f" />
 <img width="500" height="550" alt="Ekran görüntüsü 2026-08-25 185352" src="https://github.com/user-attachments/assets/a74aa7aa-80e7-4ed8-9435-cdf94f72f973" />
+<img width="500" height="550" alt="Ekran görüntüsü 2026-08-25 185404" src="https://github.com/user-attachments/assets/f31f6273-43ac-44a2-9f01-7792700f334f" />
