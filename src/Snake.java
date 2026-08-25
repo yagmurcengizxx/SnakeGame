@@ -34,7 +34,6 @@ public class Snake extends JPanel implements ActionListener, KeyListener {
 
     boolean gameOver = false;
 
-    // Görseller
     Image appleImg;
     Image snakeUpImg;
     Image snakeDownImg;
@@ -59,7 +58,6 @@ public class Snake extends JPanel implements ActionListener, KeyListener {
         velocityX = 1;
         velocityY = 0;
 
-        // Görselleri burada yüklüyoruz (Dosya adlarının birebir aynı olduğundan emin ol)
         appleImg = new ImageIcon("src/apple.png").getImage();
         snakeUpImg = new ImageIcon("src/snakeUp.png").getImage();
         snakeDownImg = new ImageIcon("src/snakeDown.png").getImage();
@@ -82,11 +80,10 @@ public class Snake extends JPanel implements ActionListener, KeyListener {
             g.drawLine(0, i*tileSize, boardWidth, i*tileSize);
         }
 
-        // Food (Elma Görseli)
+        // Food
         g.drawImage(appleImg, food.x * tileSize, food.y * tileSize, tileSize, tileSize, null);
 
-        // Yılanın yönüne göre kafa görselini belirleme
-        Image currentHeadImg = snakeRightImg; // Oyun sağa doğru başladığı için varsayılan sağ
+        Image currentHeadImg = snakeRightImg;
         if (velocityX == -1) {
             currentHeadImg = snakeLeftImg;
         } else if (velocityX == 1) {
@@ -97,11 +94,10 @@ public class Snake extends JPanel implements ActionListener, KeyListener {
             currentHeadImg = snakeDownImg;
         }
 
-        // Snake Head (Yönlü Kafa Görseli Çizimi)
         g.drawImage(currentHeadImg, snakeHead.x * tileSize, snakeHead.y * tileSize, tileSize, tileSize, null);
 
-        // Snake Body (Gövde Rengi)
-        g.setColor(new Color(45, 120, 45)); // Kafaya uygun koyu yeşil bir ton
+        // Snake Body
+        g.setColor(new Color(45, 120, 45));
         for (int i = 0; i < snakeBody.size(); i++) {
             Tile snakePart = snakeBody.get(i);
             g.fill3DRect(snakePart.x*tileSize, snakePart.y*tileSize, tileSize, tileSize, true);
@@ -159,7 +155,7 @@ public class Snake extends JPanel implements ActionListener, KeyListener {
         snakeHead.x += velocityX;
         snakeHead.y += velocityY;
 
-        //game over logic (Kendi vücuduna çarpma)
+        //game over logic
         for (int i = 0; i < snakeBody.size(); i++) {
             Tile snakePart = snakeBody.get(i);
             if (collision(snakeHead, snakePart)) {
@@ -167,7 +163,6 @@ public class Snake extends JPanel implements ActionListener, KeyListener {
             }
         }
 
-        // Duvara çarpma kontrolü (Matematiği düzeltildi)
         if (snakeHead.x < 0 || snakeHead.x >= boardWidth / tileSize ||
                 snakeHead.y < 0 || snakeHead.y >= boardHeight / tileSize) {
             gameOver = true;
@@ -202,7 +197,6 @@ public class Snake extends JPanel implements ActionListener, KeyListener {
 
     @Override
     public void keyPressed(KeyEvent e) {
-        // Yön Kontrolleri
         if (e.getKeyCode() == KeyEvent.VK_UP && velocityY != 1) {
             velocityX = 0;
             velocityY = -1;
@@ -220,7 +214,6 @@ public class Snake extends JPanel implements ActionListener, KeyListener {
             velocityY = 0;
         }
 
-        // Enter tuşu ile reset (Dialog penceresi çıksa da arka planda kalması için)
         if (gameOver && e.getKeyCode() == KeyEvent.VK_ENTER) {
             resetGame();
         }
